@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Number Guessing Game</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 50px;
+}
+
+input {
+  padding: 10px;
+  font-size: 18px;
+  width: 100px;
+}
+
+button {
+  padding: 10px 15px;
+  font-size: 16px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ddd;
+}
+
+#message {
+  font-size: 18px;
+  margin: 10px;
+}
+
+.high {
+  color: red;
+}
+
+.low {
+  color: orange;
+}
+
+.correct {
+  color: green;
+}
+
+#playAgain {
+  display: none;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎯 Number Guessing Game</h1>
+<p>Guess a number between 1 and 100</p>
+
+<input type="number" id="guessInput" min="1" max="100">
+<button id="submitBtn">Submit</button>
+
+<p id="message"></p>
+<p>Attempts: <span id="attempts">0</span></p>
+
+<h3>Guess History:</h3>
+<ul id="history"></ul>
+
+<button id="playAgain">Play Again</button>
+
+<script>
+let secretNumber;
+let attempts;
+
+const input = document.getElementById("guessInput");
+const button = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+const attemptsText = document.getElementById("attempts");
+const historyList = document.getElementById("history");
+const playAgainBtn = document.getElementById("playAgain");
+
+function startGame() {
+  secretNumber = Math.floor(Math.random() * 100) + 1;
+  attempts = 0;
+
+  input.value = "";
+  input.disabled = false;
+  button.disabled = false;
+
+  message.textContent = "";
+  message.className = "";
+
+  attemptsText.textContent = "0";
+  historyList.innerHTML = "";
+
+  playAgainBtn.style.display = "none";
+}
+
+button.addEventListener("click", checkGuess);
+
+function checkGuess() {
+  const guess = Number(input.value);
+
+  // Validation
+  if (!guess || guess < 1 || guess > 100) {
+    message.textContent = "⚠️ Enter a number between 1 and 100!";
+    message.className = "";
+    return;
+  }
+
+  attempts++;
+  attemptsText.textContent = attempts;
+
+  // Add to history
+  const li = document.createElement("li");
+  li.textContent = guess;
+  historyList.appendChild(li);
+
+  if (guess > secretNumber) {
+    message.textContent = "📉 Too high!";
+    message.className = "high";
+  } else if (guess < secretNumber) {
+    message.textContent = "📈 Too low!";
+    message.className = "low";
+  } else {
+    message.textContent = `🎉 Correct! You found it in ${attempts} attempts!`;
+    message.className = "correct";
+
+    input.disabled = true;
+    button.disabled = true;
+    playAgainBtn.style.display = "inline-block";
+  }
+
+  input.value = "";
+}
+
+playAgainBtn.addEventListener("click", startGame);
+
+// Start the game on load
+startGame();
+</script>
+
+</body>
+</html>
